@@ -13,4 +13,25 @@ On new paper: read page 1-2 for year/author/topic, rename to convention, add to 
 
 ## to-organize/
 
-Drop unprocessed PDFs into `to-organize/`. To process: read page 1-2, rename to `YYYY-author-short-topic.pdf`, move to repo root, and add to `INDEX.md`. Use `/organize` to process all files in the folder.
+Some papers are unprocessed and need to be aligned to the format `YYYY-author-short-topic.pdf`, moved to repo root, and added to `INDEX.md`.
+
+## Markdown editions
+
+Maintain `markdown/` alongside the PDF library. Read `markdown/README.md` for the
+conversion and verification contract. After adding or replacing a PDF, run:
+
+```sh
+uv run --project tools python tools/convert_papers.py paper-filename.pdf
+uv run --project tools python tools/convert_papers.py paper-filename.pdf --verify --deep
+```
+
+Keep the authoritative PDF and complete visual/native-text edition. Never replace
+content with a summary or claim that PDF text extraction preserves mathematical
+notation and reading order. Only source-audited HTML editions may claim verified
+semantic text coverage; exact versions, figures, tables, references, and appendices
+must be retained. Read figures as well as their captions.
+
+After converter changes, run the tests, regenerate affected editions, and verify
+the library. Fix failed audits or clearly use the complete PDF page edition; do
+not weaken checks to make a conversion pass. On removal or renaming, maintain
+the matching edition directory and regenerate `markdown/INDEX.md`.

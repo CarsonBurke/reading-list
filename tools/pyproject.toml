@@ -1,0 +1,12 @@
+[project]
+name = "reading-list-papers"
+version = "0.1.0"
+requires-python = ">=3.11"
+dependencies = [
+  "beautifulsoup4>=4.13,<5",
+  "lxml>=5,<7",
+  "pymupdf>=1.26,<2",
+  "pymupdf4llm>=0.3,<2",
+  "requests>=2.32,<3",
+  "pillow>=11,<13",
+]
